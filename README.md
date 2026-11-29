@@ -171,12 +171,13 @@ cd app && flutter build windows --release
 
 | Команда | Что делает |
 |---|---|
-| `scripts/qa_macos.sh debug` | собирает и открывает тестовую копию `build/rotide.dm QA.app` с отдельным идентификатором |
+| `scripts/qa_macos.sh debug` | собирает и открывает `build/rotide.dm QA.app` с отдельным идентификатором. В «Открыть в приложении» Finder показывает обычную версию rotide.dm |
 | `scripts/build_macos.sh release` | собирает `app/build/macos/Build/Products/Release/rotide.dm.app` |
 | `scripts/install_macos.sh` | прогоняет тесты, собирает release и заменяет `/Applications/rotide.dm.app` (настройки и история сохраняются) |
 | `scripts/dmg_macos.sh` | прогоняет тесты, собирает release и упаковывает `build/rotide.dm-<версия>.dmg` с файлом `.sha256` |
 | `cd packages/rotide_core && dart test` | тесты ядра |
 | `cd app && flutter test` | тесты приложения |
+| `cd app/macos && xcodebuild test -workspace Runner.xcworkspace -scheme Runner -destination 'platform=macOS'` | нативный тест кодирования ссылок для передачи из WKWebView во Flutter, включая кириллицу, пробелы и якоря |
 
 Установщик Windows собирает [Inno Setup](https://jrsoftware.org/isinfo.php) по скрипту `app/windows/installer/rotide.iss`. Workflow `.github/workflows/windows.yml` на каждый пуш собирает и тестирует x64 и ARM, ставит установщик, проверяет связь с `.md` и запуск приложения.
 

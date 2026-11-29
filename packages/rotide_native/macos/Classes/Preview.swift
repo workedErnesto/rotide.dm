@@ -97,13 +97,13 @@ final class PreviewView: NSView, WKNavigationDelegate, WKUIDelegate, WKScriptMes
             return
         }
         decisionHandler(.cancel)
-        channel.invokeMethod("navigate", arguments: ["url": url.absoluteString, "path": url.path, "fragment": url.fragment ?? NSNull()])
+        channel.invokeMethod("navigate", arguments: WebPage.navigationArguments(for: url))
     }
 
     func webView(_ webView: WKWebView, createWebViewWith configuration: WKWebViewConfiguration, for action: WKNavigationAction,
                  windowFeatures: WKWindowFeatures) -> WKWebView? {
         if let url = action.request.url {
-            channel.invokeMethod("navigate", arguments: ["url": url.absoluteString, "path": url.path, "fragment": url.fragment ?? NSNull()])
+            channel.invokeMethod("navigate", arguments: WebPage.navigationArguments(for: url))
         }
         return nil
     }
@@ -113,6 +113,11 @@ final class PreviewView: NSView, WKNavigationDelegate, WKUIDelegate, WKScriptMes
 enum WebPage {
     static let scheme = "rotide-local"
     static let world = WKContentWorld.world(name: "rotide")
+
+    /// The Flutter preview decodes the path before looking up a local file.
+    static func navigationArguments(for url: URL) -> [String: Any] {
+        ["url": url.absoluteString, "path": url.path(percentEncoded: true), "fragment": url.fragment ?? NSNull()]
+    }
 
     static func make(script: String?) -> WKWebView {
         let configuration = WKWebViewConfiguration()
